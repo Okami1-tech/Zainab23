@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sarauniya 🎶💜</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+body{
+    background:#050308;
+    color:#fff;
+    font-family:Arial,sans-serif;
+}
+
+.scene{
+    position:relative;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:
+        radial-gradient(
+            circle at 50% 48%,
+            #24102e 0%,
+            #0d0712 42%,
+            #030205 100%
+        );
+}
+
+/* ambient glow */
+
+.glow{
+    position:absolute;
+
+    width:260px;
+    height:260px;
+
+    border-radius:50%;
+
+    background:
+        rgba(177,82,211,.10);
+
+    filter:blur(60px);
+
+    transition:
+        transform 3s ease,
+        opacity 2s ease;
+}
+
+/* floating musical particles */
+
+.note{
+    position:absolute;
+
+    color:#c98bdf;
+
+    font-family:Georgia,serif;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    animation:
+        floatNote 5s ease-out forwards;
+}
+
+@keyframes floatNote{
+
+    0%{
+        opacity:0;
+        transform:
+            translateY(25px)
+            scale(.6)
+            rotate(0deg);
+    }
+
+    15%{
+        opacity:.8;
+    }
+
+    100%{
+        opacity:0;
+        transform:
+            translateY(-230px)
+            scale(1.2)
+            rotate(18deg);
+    }
+}
+
+/* content */
+
+.content{
+    position:relative;
+    z-index:5;
+
+    width:88%;
+    max-width:390px;
+
+    text-align:center;
+}
+
+/* intro */
+
+.intro{
+    animation:
+        fadeIn 1.3s ease forwards;
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(12px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+.small{
+    color:#866a8e;
+
+    font-size:9px;
+
+    letter-spacing:4px;
+
+    margin-bottom:20px;
+}
+
+h1{
+    font-family:Georgia,serif;
+
+    font-weight:normal;
+
+    font-size:
+        clamp(31px,9vw,45px);
+
+    line-height:1.18;
+
+    margin-bottom:16px;
+}
+
+.sub{
+    color:#a296a5;
+
+    font-family:Georgia,serif;
+
+    font-size:14px;
+
+    line-height:1.8;
+}
+
+/* button */
+
+.btn{
+    margin-top:30px;
+
+    padding:15px 28px;
+
+    border-radius:50px;
+
+    border:
+        1px solid
+        rgba(211,157,230,.28);
+
+    background:
+        rgba(150,66,185,.11);
+
+    color:#d9b1e6;
+
+    font-size:10px;
+
+    letter-spacing:3px;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.btn:active{
+    transform:scale(.94);
+}
+
+/* STORY */
+
+.story{
+    display:none;
+}
+
+.story.show{
+    display:block;
+    animation:
+        storyIn 1s ease forwards;
+}
+
+@keyframes storyIn{
+
+    from{
+        opacity:0;
+        transform:translateY(18px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+.icon{
+    width:85px;
+    height:85px;
+
+    margin:0 auto 30px;
+
+    border-radius:50%;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:35px;
+
+    background:
+        rgba(191,104,219,.10);
+
+    border:
+        1px solid
+        rgba(220,169,235,.22);
+
+    box-shadow:
+        0 0 45px
+        rgba(190,88,220,.18);
+
+    transition:
+        transform .7s ease,
+        box-shadow .7s ease;
+}
+
+.icon.active{
+
+    transform:
+        scale(1.12);
+
+    box-shadow:
+        0 0 70px
+        rgba(198,103,228,.38);
+}
+
+.story-text{
+
+    min-height:155px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+}
+
+.line{
+
+    display:none;
+
+    font-family:Georgia,serif;
+
+    font-size:
+        clamp(21px,6vw,30px);
+
+    line-height:1.5;
+
+    color:#e8dce9;
+
+    animation:
+        lineIn .8s ease forwards;
+}
+
+.line.show{
+    display:block;
+}
+
+@keyframes lineIn{
+
+    from{
+        opacity:0;
+        transform:
+            translateY(14px)
+            scale(.97);
+    }
+
+    to{
+        opacity:1;
+        transform:
+            translateY(0)
+            scale(1);
+    }
+
+}
+
+.purple{
+    color:#dba6ec;
+}
+
+.small-line{
+
+    font-size:
+        clamp(16px,4.5vw,20px);
+
+    color:#afa1b1;
+}
+
+/* progress */
+
+.progress{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:7px;
+
+    margin-top:22px;
+}
+
+.dot{
+
+    width:5px;
+    height:5px;
+
+    border-radius:50%;
+
+    background:#4a3b4e;
+
+    transition:.4s;
+}
+
+.dot.active{
+    background:#d39ae4;
+
+    box-shadow:
+        0 0 9px
+        rgba(211,154,228,.7);
+}
+
+/* final */
+
+.final{
+    display:none;
+}
+
+.final.show{
+    display:block;
+
+    animation:
+        finalIn 1.2s ease forwards;
+}
+
+@keyframes finalIn{
+
+    from{
+        opacity:0;
+        transform:
+            translateY(20px)
+            scale(.97);
+    }
+
+    to{
+        opacity:1;
+        transform:
+            translateY(0)
+            scale(1);
+    }
+
+}
+
+.final-icon{
+
+    font-size:52px;
+
+    margin-bottom:20px;
+
+    animation:
+        pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse{
+
+    0%,100%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.08);
+    }
+
+}
+
+.final h2{
+
+    font-family:Georgia,serif;
+
+    font-size:
+        clamp(29px,8vw,42px);
+
+    font-weight:normal;
+
+    margin-bottom:18px;
+}
+
+.final p{
+
+    color:#b6a9b9;
+
+    font-family:Georgia,serif;
+
+    font-size:14px;
+
+    line-height:1.9;
+}
+
+.final strong{
+
+    display:block;
+
+    margin-top:15px;
+
+    color:#dca8ed;
+
+    font-size:18px;
+
+    font-weight:normal;
+}
+
+.again{
+
+    margin-top:28px;
+
+    border:none;
+
+    background:none;
+
+    color:#806e84;
+
+    font-size:9px;
+
+    letter-spacing:2px;
+
+    cursor:pointer;
+}
+
+/* footer */
+
+.signature{
+
+    position:fixed;
+
+    bottom:5%;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    color:#4f4352;
+
+    font-size:8px;
+
+    letter-spacing:2px;
+
+    white-space:nowrap;
+
+    z-index:4;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+    <div class="glow" id="glow"></div>
+
+    <div class="content">
+
+        <!-- INTRO -->
+
+        <div class="intro" id="intro">
+
+            <div class="small">
+                FOR MY SARAUNIYA 👑
+            </div>
+
+            <h1>
+                You said<br>
+                you can't sing...
+            </h1>
+
+            <div class="sub">
+                But I don't think you understand
+                what I heard tonight. 🌚💜
+            </div>
+
+            <button
+                class="btn"
+                onclick="begin()"
+            >
+                LET ME EXPLAIN 🎶
+            </button>
+
+        </div>
+
+
+        <!-- STORY -->
+
+        <div
+            class="story"
+            id="story"
+        >
+
+            <div
+                class="icon"
+                id="icon"
+            >
+                ♪
+            </div>
+
+            <div class="story-text">
+
+                <div
+                    class="line"
+                    id="line1"
+                >
+                    You said you
+                    <span class="purple">
+                        couldn't sing.
+                    </span>
+                </div>
+
+                <div
+                    class="line"
+                    id="line2"
+                >
+                    But I wasn't listening
+                    for perfection.
+                </div>
+
+                <div
+                    class="line"
+                    id="line3"
+                >
+                    I was listening
+                    to <span class="purple">you.</span>
+                </div>
+
+                <div
+                    class="line"
+                    id="line4"
+                >
+                    And somehow...
+                    <br>
+                    you made my whole day.
+                </div>
+
+                <div
+                    class="line small-line"
+                    id="line5"
+                >
+                    That's the thing you
+                    don't understand, Sarauniya. 💜
+                </div>
+
+                <div
+                    class="line"
+                    id="line6"
+                >
+                    If it comes
+                    from your heart...
+                </div>
+
+                <div
+                    class="line"
+                    id="line7"
+                >
+                    I'll always want
+                    to hear it.
+                </div>
+
+            </div>
+
+
+            <div
+                class="progress"
+                id="progress"
+            >
+
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+
+            </div>
+
+        </div>
+
+
+        <!-- FINAL -->
+
+        <div
+            class="final"
+            id="final"
+        >
+
+            <div class="final-icon">
+                🎶💜
+            </div>
+
+            <h2>
+                So here's my problem...
+            </h2>
+
+            <p>
+
+                You sang for me once.
+
+                <br><br>
+
+                You made me smile like
+                an idiot afterwards. 😭
+
+                <br><br>
+
+                And now you've created
+                a very serious problem.
+
+                <strong>
+                    I WANT IT EVERY DAY. 😩💜
+                </strong>
+
+                <br>
+
+                Don't worry about how it sounds.
+
+                <br>
+
+                If it comes from your heart,
+                it's already perfect to me.
+
+                <br><br>
+
+                My Sarauniya 👑💜
+
+            </p>
+
+            <button
+                class="again"
+                onclick="again()"
+            >
+                🎙️ SING FOR ME AGAIN?
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="signature">
+        MADE BY THE MAN WHO WANTS ANOTHER SONG 🌚💜
+    </div>
+
+</div>
+
+
+<script>
+
+const intro =
+    document.getElementById("intro");
+
+const story =
+    document.getElementById("story");
+
+const final =
+    document.getElementById("final");
+
+const icon =
+    document.getElementById("icon");
+
+const glow =
+    document.getElementById("glow");
+
+const lines =
+    document.querySelectorAll(".line");
+
+const dots =
+    document.querySelectorAll(".dot");
+
+let current=0;
+
+
+/* START */
+
+function begin(){
+
+    intro.style.display="none";
+
+    story.classList.add("show");
+
+    showLine();
+
+}
+
+
+/* SHOW EACH LINE */
+
+function showLine(){
+
+    if(current > 0){
+
+        lines[current-1]
+            .classList.remove("show");
+
+        dots[current-1]
+            .classList.remove("active");
+
+    }
+
+    if(current >= lines.length){
+
+        story.classList.remove("show");
+
+        setTimeout(()=>{
+
+            final.classList.add("show");
+
+            glow.style.transform=
+                "scale(1.8)";
+
+        },500);
+
+        return;
+
+    }
+
+    lines[current]
+        .classList.add("show");
+
+    dots[current]
+        .classList.add("active");
+
+
+    /*
+       Every new thought
+       creates little music notes.
+    */
+
+    createNotes();
+
+
+    /*
+       Make the music note pulse.
+    */
+
+    icon.classList.remove("active");
+
+    setTimeout(()=>{
+
+        icon.classList.add("active");
+
+    },100);
+
+
+    current++;
+
+    setTimeout(()=>{
+
+        showLine();
+
+    },2700);
+
+}
+
+
+/* MUSIC NOTES */
+
+function createNotes(){
+
+    const symbols=[
+        "♪",
+        "♫",
+        "♬",
+        "•"
+    ];
+
+    for(let i=0;i<5;i++){
+
+        setTimeout(()=>{
+
+            const note=
+                document.createElement("div");
+
+            note.className="note";
+
+            note.textContent=
+                symbols[
+                    Math.floor(
+                        Math.random()*
+                        symbols.length
+                    )
+                ];
+
+            note.style.left=
+                (30+
+                Math.random()*40)+"%";
+
+            note.style.top=
+                (52+
+                Math.random()*18)+"%";
+
+            note.style.fontSize=
+                (12+
+                Math.random()*16)+"px";
+
+            note.style.animationDelay=
+                Math.random()*.3+"s";
+
+            document
+                .querySelector(".scene")
+                .appendChild(note);
+
+            setTimeout(()=>{
+
+                note.remove();
+
+            },5000);
+
+        },i*130);
+
+    }
+
+}
+
+
+/* AGAIN */
+
+function again(){
+
+    final.classList.remove("show");
+
+    current=0;
+
+    setTimeout(()=>{
+
+        story.classList.add("show");
+
+        showLine();
+
+    },500);
+
+}
+
+</script>
+
+</body>
+  </html>
